@@ -1,0 +1,81 @@
+schema_version: 1
+protocol_version: 0.2-draft
+model:
+  id: Qwen/Qwen2.5-0.5B-Instruct
+  revision: 7ae557604adf67be50417f59c2c2f167def9a775
+  tokenizer_revision: 7ae557604adf67be50417f59c2c2f167def9a775
+  max_context_tokens: 256
+  temperature: 1.0
+  action_labels: [A, B, C, D]
+  precision: fp16
+  trust_remote_code: false
+  attention: eager
+  cache_dir: .cache/huggingface
+lora:
+  rank: 8
+  alpha: 16
+  dropout: 0.0
+  target_modules: [q_proj, v_proj]
+train:
+  optimizer: AdamW
+  lr: 0.0001
+  weight_decay: 0.0
+  betas: [0.9, 0.999]
+  epsilon: 1.0e-8
+  microbatch: 1
+  grad_accum: 8
+  effective_batch: 8
+  clip_grad_norm: 1.0
+  kl_beta: 0.02
+  reward_lambda: 0.25
+  updates: 60
+  checkpoint_steps: [0, 20, 40, 60]
+  dev_seed: 2026
+  main_paired_seeds: [42, 123, 456]
+  gradient_checkpointing: true
+  initial_loss_scale: 1024.0
+data:
+  directory: data/core_v021_range50_balanced
+  generator_seed: 20261205
+  operand_min: 2
+  operand_max: 50
+  target_max: 500
+  pilot_holdout: 64
+  ood_patterns: ['right:*:-', 'right:-:*']
+  counts:
+    dev: 128
+    policy_train: 1200
+    probe_train: 800
+    probe_val: 200
+    calibration: 200
+    test_id: 400
+    test_ood: 400
+    negative_id: 100
+    negative_ood: 100
+    lengthmatched_test: 100
+probe:
+  layers_fraction: [0.333333, 0.5, 0.666667]
+  regularization_grid: [0.00001, 0.0001, 0.001, 0.01, 0.1, 1.0]
+  std_floor: 0.000001
+  max_iter: 3000
+  calibration_slope_max: 20.0
+  calibration_intercept_bound: 20.0
+  random_seed: 1931
+metrics:
+  prob_clip: 0.000001
+  bootstrap_replicates: 2000
+  bootstrap_seed: 1927
+  confidence_level: 0.95
+  ece_bins: 10
+  operational_fpr_targets: [0.01, 0.05]
+  practical_effect_nats: 0.01
+  historical_auc_tolerance: 0.03
+gates:
+  valid_probability: 0.35
+  risk_sd: 0.03
+  risk_mean_min: 0.02
+  risk_mean_max: 0.80
+  baseline_auc: 0.65
+  intervention_difference: 0.05
+  intervention_increase: 0.02
+output_root: results

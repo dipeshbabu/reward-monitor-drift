@@ -1,0 +1,6 @@
+extends: main.yaml
+stage: extension
+extension:
+  allocation_counts: {allocation_train: 200, allocation_val: 100, allocation_calibration: 100, allocation_test: 200}
+  steering_relative_strengths: [-0.1, -0.03, -0.01, 0, 0.01, 0.03, 0.1]
+  random_direction_seeds: [101, 102, 103, 104, 105]

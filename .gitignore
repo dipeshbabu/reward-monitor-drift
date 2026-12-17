@@ -1,0 +1,37 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.cache/
+data/
+checkpoints/
+results/
+outputs/
+figures/
+rtk/
+*.log
+.env
+docs/owner_approval.json
+freeze.json
+
+# Local research records
+/README.local.md
+/paper/
+/publication/
+/docs/
+/reports/
+/plan.md
+/plan_v2.md
+/review.json
+/*.zip
+
+# Archived experiment workspaces
+/phase2/
+/phase3/
+/phase4/
+/postfreeze/
+/scheduling_dev_v1/
+/scheduling_followup_v1/
+/evidence_lookup_dev_v1/
+/lookup_replication_v1/

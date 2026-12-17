@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reward-monitor-drift"
+version = "0.2.0"
+description = "Local, gated experiments on prospective activation-monitor forecast drift"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "scikit-learn", "pandas", "pyarrow", "matplotlib", "PyYAML", "torch>=2.6", "transformers>=4.45", "peft>=0.14", "safetensors", "huggingface-hub", "psutil"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+reward-monitor-drift = "reward_monitor_drift.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["gpu: actual local CUDA hardware", "model: actual public tokenizer/model integration"]
+addopts = "-ra"
